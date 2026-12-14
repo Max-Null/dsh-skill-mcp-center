@@ -83,7 +83,7 @@ export interface McpServerStatus {
      * The tools themselves. A bare count says nothing about what the server
      * actually offers, so the surface lists names and descriptions too
      * (2026-09-14 用户：MCP 的 tools 信息太少了，最好有名称和介绍）。
-     * Names come from `tools.schemas()`, which whitelists name/description.
+     * Names come from `tools.getAll()`, projected to name/description.
      */
     tools: McpToolView[];
     connected: boolean;

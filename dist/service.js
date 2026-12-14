@@ -807,13 +807,14 @@ export class SkillMcpService extends Service {
     /** Runtime status per server: upstream `mcpStatus` seam when present, else derived. */
     async mcpStatus() {
         const servers = await this.listMcpServers();
-        // Tool identity always comes from the mounted tool table — `schemas()`
-        // whitelists name/description, which is exactly what the surface needs.
+        // Tool identity always comes from the mounted tool table — `getAll()`
+        // exposes name/description to the surface, and 0.3.0 removed the old
+        // `schemas()` whitelist (see upgrade handover 2026-12-14).
         // The seam, when present, only refines the count and connection facts.
-        const schemas = this.ctx.tools.schemas();
+        const toolDefs = this.ctx.tools.getAll();
         const toolsOf = (serverName) => {
             const prefix = `mcp__${serverName}__`;
-            return schemas
+            return toolDefs
                 .filter(s => s.name.startsWith(prefix))
                 .map(s => ({ name: s.name, description: s.description ?? '' }));
         };

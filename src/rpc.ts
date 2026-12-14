@@ -22,7 +22,7 @@
  * dependencies.
  */
 import { Service, type Context } from '@deepseek-ai/cordis'
-import type { RpcResult } from '@deepseek-ai/dsh-host-apiproxy/api'
+import type { ConnectionRpcResult } from '@deepseek-ai/dsh-client-connection'
 
 /** Exact Fetch route serving this plugin's endpoints under the shared channel. */
 export const ROUTE = '/api/skill-mcp'
@@ -55,12 +55,12 @@ interface ConnectionHostSurface {
   readonly rpc: {
     handle(
       channel: string,
-      handler: (endpoint: string, payload: unknown) => Promise<RpcResult<unknown>>,
+      handler: (endpoint: string, payload: unknown) => Promise<ConnectionRpcResult<unknown>>,
     ): () => Promise<void>
   }
 }
 
-function internal(message: string): RpcResult<unknown> {
+function internal(message: string): ConnectionRpcResult<unknown> {
   return { ok: false, error: { code: 'internal', message, details: {} } }
 }
 
@@ -121,7 +121,7 @@ export class SkillMcpRpc extends Service {
  * @param body - decoded request body.
  * @returns the endpoint result, or an `internal` failure.
  */
-async function dispatch(ctx: Context, body: SkillMcpRequest): Promise<RpcResult<unknown>> {
+async function dispatch(ctx: Context, body: SkillMcpRequest): Promise<ConnectionRpcResult<unknown>> {
   try {
     const p = (body.payload ?? {}) as Record<string, unknown>
     switch (body.endpoint) {

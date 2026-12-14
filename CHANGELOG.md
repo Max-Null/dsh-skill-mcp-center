@@ -2,6 +2,14 @@
 
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/) 与[语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.8.4] - 2026-12-14
+
+### Fixed
+
+- 适配 DSH 0.3.0-rc.2：MCP 状态改从 `ctx.tools.getAll()` 取工具名与描述（0.3.0 删除了 `ToolsService.schemas()`，面板轮询会直接 TypeError）。
+- `RpcResult` 类型改从 `@deepseek-ai/dsh-client-connection` 导入，移除对已删除的 `@deepseek-ai/dsh-host-apiproxy` 的依赖。
+- 声明与构建对齐到 0.3.0-rc.2 的 dev 依赖、React 19 类型；peer 范围加 `>=0.3.0-rc.2 <0.4.0-0`。
+
 ## [Unreleased]
 
 ## [0.8.3] - 2026-11-23

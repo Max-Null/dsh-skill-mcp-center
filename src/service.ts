@@ -108,7 +108,7 @@ export interface McpServerStatus {
    * The tools themselves. A bare count says nothing about what the server
    * actually offers, so the surface lists names and descriptions too
    * (2026-09-14 用户：MCP 的 tools 信息太少了，最好有名称和介绍）。
-   * Names come from `tools.schemas()`, which whitelists name/description.
+   * Names come from `tools.getAll()`, projected to name/description.
    */
   tools: McpToolView[]
   connected: boolean
@@ -907,13 +907,14 @@ export class SkillMcpService extends Service {
   /** Runtime status per server: upstream `mcpStatus` seam when present, else derived. */
   async mcpStatus(): Promise<McpServerStatus[]> {
     const servers = await this.listMcpServers()
-    // Tool identity always comes from the mounted tool table — `schemas()`
-    // whitelists name/description, which is exactly what the surface needs.
+    // Tool identity always comes from the mounted tool table — `getAll()`
+    // exposes name/description to the surface, and 0.3.0 removed the old
+    // `schemas()` whitelist (see upgrade handover 2026-12-14).
     // The seam, when present, only refines the count and connection facts.
-    const schemas = this.ctx.tools.schemas()
+    const toolDefs = this.ctx.tools.getAll()
     const toolsOf = (serverName: string): McpToolView[] => {
       const prefix = `mcp__${serverName}__`
-      return schemas
+      return toolDefs
         .filter(s => s.name.startsWith(prefix))
         .map(s => ({ name: s.name, description: s.description ?? '' }))
     }
